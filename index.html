@@ -89,7 +89,13 @@
 
   /* ---------- Cover story ---------- */
   .cover{padding:54px 0 64px}
-  .cover-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+  .cover-grid{
+    display:grid;grid-template-columns:1fr 1.05fr;column-gap:56px;align-items:start;
+    grid-template-areas:"intro photo" "side photo";
+  }
+  .cover-intro{grid-area:intro;min-width:0}
+  .cover-side{grid-area:side;min-width:0}
+  .cover-photo{grid-area:photo;min-width:0}
   .kicker{color:var(--accent);margin:0 0 20px;display:flex;align-items:center;gap:16px}
   .kicker::after{content:"";height:1px;background:var(--line);flex:1}
   .cover h2{font-size:clamp(2.7rem,6vw,4.6rem);font-weight:600}
@@ -149,7 +155,10 @@
   .numbers span{font-family:"Libre Franklin",sans-serif;font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-top:6px;line-height:1.5}
   .numbers-note{font-size:.9rem;font-style:italic;color:var(--ink-soft);text-align:center;margin:14px 0 0;line-height:1.55}
   @media (max-width:900px){
-    .cover-grid{grid-template-columns:1fr;gap:40px}
+    .cover-grid{
+      grid-template-columns:1fr;row-gap:38px;
+      grid-template-areas:"intro" "photo" "side";
+    }
     .cover{padding-top:40px}
   }
 
@@ -324,6 +333,119 @@
   .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none} }
+
+  /* ---------- Phones ---------- */
+  @media (max-width:640px){
+    html{-webkit-text-size-adjust:100%}
+    body{font-size:17px;line-height:1.6;overflow-x:clip}
+    .wrap{
+      padding-left:max(20px,env(safe-area-inset-left,0px));
+      padding-right:max(20px,env(safe-area-inset-right,0px));
+    }
+    section[id],.cover[id]{scroll-margin-top:12px}
+
+    /* Masthead: one-line dateline, compact two-row nav */
+    .masthead{padding-top:14px}
+    .dateline{flex-wrap:nowrap;gap:10px;padding-bottom:10px}
+    .dateline span:nth-child(2){display:none}
+    .dateline .label{font-size:.6rem;letter-spacing:.14em;white-space:nowrap}
+    .nameplate{font-size:clamp(2.55rem,13.2vw,3.55rem);padding:20px 0 6px;white-space:nowrap}
+    .tagline{gap:12px;padding-bottom:18px}
+    .tagline .label{font-size:.62rem;letter-spacing:.15em}
+    nav.sections{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      padding:4px 0;margin-top:6px;
+    }
+    nav.sections a{
+      justify-content:center;text-align:center;
+      padding:8px 4px;font-size:.66rem;letter-spacing:.1em;min-height:44px;
+    }
+
+    /* Cover story */
+    .cover{padding:34px 0 48px}
+    .kicker{font-size:.62rem;letter-spacing:.16em;gap:12px;margin-bottom:16px}
+    .kicker::after{min-width:14px}
+    .cover h2{font-size:clamp(2.35rem,11vw,2.9rem);line-height:1.12}
+    .standfirst{font-size:1.16rem;line-height:1.52;margin-top:20px}
+    .byline{flex-direction:column;gap:5px;margin-top:22px;padding-top:15px}
+    .byline .label{font-size:.64rem;letter-spacing:.16em}
+    .cover-copy{margin-top:20px;text-align:left}
+    .dropcap::first-letter{font-size:3.55em;padding:5px 11px 0 0}
+    .cover-actions{flex-direction:column;align-items:stretch;gap:11px;margin-top:26px}
+    .btn{width:100%;justify-content:center;min-height:52px;padding:13px 18px;text-align:center}
+    .cover-photo img{height:auto;aspect-ratio:4/5}
+    figcaption{font-size:.9rem}
+    figcaption a{display:inline-block;padding:5px 0}
+
+    /* Contents & numbers */
+    .sidebar{margin-top:36px}
+    .contents a{gap:10px;padding:12px 2px}
+    .contents-title{font-size:1.08rem}
+    .contents .dots,.contents .where{display:none}
+    .numbers div{padding:16px 4px 4px}
+    .numbers b{font-size:1.5rem}
+    .numbers span{font-size:.58rem;letter-spacing:.1em}
+    .numbers-note{font-size:.88rem}
+
+    /* Section heads */
+    section.block{padding:54px 0 6px}
+    .sec-head{margin-bottom:36px}
+    .sec-head .ornament{margin-bottom:12px}
+    .sec-head h2{font-size:clamp(2rem,9.5vw,2.5rem);margin-top:11px}
+    .sec-head p{font-size:1rem;margin-top:14px}
+    .sec-head .head-rule{margin-top:20px}
+
+    /* Three worlds */
+    .worlds{gap:44px}
+    .world + .world{padding-top:44px}
+    .world .numeral{margin-bottom:14px}
+    .world .art img{aspect-ratio:4/3}
+    .world .dept{margin:20px 0 8px;font-size:.64rem;letter-spacing:.16em}
+    .world h3{font-size:1.58rem}
+    .world p{text-align:left;font-size:1rem;margin-top:13px}
+    .world .continue{padding-top:18px}
+
+    /* Most-read */
+    .filters{gap:2px 18px;margin-bottom:10px}
+    .chip{font-size:.7rem;letter-spacing:.14em;padding:12px 3px}
+    .work{gap:12px;padding:18px 2px}
+    .work .rank{font-size:1.45rem}
+    .work h3{font-size:1.12rem;line-height:1.25}
+    .work .meta{font-size:.6rem;letter-spacing:.12em;line-height:1.7}
+    .work .views b{font-size:1.22rem}
+    .work .views span{font-size:.58rem;letter-spacing:.12em}
+    .work-note{font-size:.9rem}
+
+    /* Plates */
+    .plates{gap:28px 16px}
+    .plate .frame{padding:6px}
+    .plate figcaption{padding-top:12px}
+    .plate .plate-no{font-size:.6rem;letter-spacing:.18em}
+    .plate .plate-title{font-size:1.04rem;line-height:1.25}
+    .plate .plate-note{font-size:.85rem;line-height:1.45}
+
+    /* Profile */
+    .profile-grid{gap:40px}
+    .profile-lede{font-size:1.42rem;margin-bottom:24px}
+    .profile-copy{text-align:left}
+    .pullquote{margin-top:34px;padding:28px 4px}
+    .pullquote blockquote{font-size:1.38rem}
+    .profile-photo img{height:auto;aspect-ratio:4/5}
+    .particulars{margin-top:36px}
+    .fact{padding:13px 2px}
+    .fact dd{font-size:1rem;overflow-wrap:anywhere}
+    .fact dd a{display:inline-block;padding:4px 0}
+
+    /* Correspondence & colophon */
+    .correspondence{margin-top:56px;padding:44px 20px 40px}
+    .correspondence h2{font-size:clamp(1.95rem,9vw,2.4rem)}
+    .correspondence p{font-size:1.02rem}
+    .correspondence .cover-actions{margin-top:28px}
+    footer{margin-top:56px}
+    .colophon{padding-top:28px}
+    .colophon nav{gap:2px 18px;margin-top:16px}
+    .colophon nav a{font-size:.66rem;letter-spacing:.14em}
+  }
 </style>
 </head>
 <body>
@@ -340,9 +462,9 @@
     <div class="tagline"><span class="label">Travel &nbsp;·&nbsp; Food &nbsp;·&nbsp; Music <span class="amp">&amp;</span> Dance</span></div>
     <div class="rule-double" aria-hidden="true"></div>
     <nav class="sections" aria-label="Sections">
-      <a href="#cover">The Cover Story</a>
+      <a href="#cover">Cover Story</a>
       <a href="#worlds">Three Worlds</a>
-      <a href="#work">The Most-Read</a>
+      <a href="#work">Most-Read</a>
       <a href="#feed">Plates</a>
       <a href="#about">Profile</a>
       <a class="ig" href="https://www.instagram.com/reshuldani/" target="_blank" rel="noopener">Instagram ↗</a>
@@ -355,7 +477,7 @@
   <!-- Cover story -->
   <div class="cover" id="cover">
     <div class="wrap cover-grid">
-      <div>
+      <div class="cover-intro">
         <p class="kicker label">The Cover Story · Lapland, Finland</p>
         <h2>Three Nights Under the <em>Northern Lights</em></h2>
         <p class="standfirst">Travel, food, music &amp; dance with ❤️ <strong>@jaylohokare</strong> — aurora nights in a Lapland glass cabin, island mornings in Thailand, and dance-studio nights back home in San Francisco.</p>
@@ -371,7 +493,9 @@
           <a class="btn btn-solid" href="https://www.instagram.com/reshuldani/" target="_blank" rel="noopener">Follow @reshuldani</a>
           <a class="btn btn-outline" href="#work">The Most-Read Posts</a>
         </div>
+      </div>
 
+      <div class="cover-side">
         <div class="sidebar">
           <h3>In This Issue</h3>
           <ul class="contents">
